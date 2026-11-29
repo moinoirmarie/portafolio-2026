@@ -65,7 +65,7 @@ function filmAccess(p){
   panel.append(make('h2','Visualización privada'),make('p','La obra completa está disponible bajo solicitud. Si tienes interés en conocer el proyecto, puedes solicitar un enlace de visualización por correo electrónico.'),link,make('p',email,'film-access-email'));
   return panel;
 }
-function renderFilmDetail(p){const body=$('#film-detail-body');body.replaceChildren();const back=make('a','← Volver a Audiovisual','film-back');back.href='#audiovisual';const title=make('h1',p.title);title.tabIndex=-1;body.append(back,make('div',p.year+' · '+p.genre,'eyebrow'),title,artwork(p,true),make('h2','Sinopsis'),make('p',p.description));const facts=make('dl','','film-facts');for(const [label,value] of [['Año',p.year],['Género',p.genre],['Formato',p.format],['Duración',p.duration],['Colaboración',p.collaboration.join(' · ')],['Mi rol',p.roles.join(' · ')]]){if(value){const d=make('div');d.append(make('dt',label,'eyebrow'),make('dd',String(value)));facts.append(d);}}body.append(facts);if(p.credits.length){body.append(make('h2','Créditos'));for(const c of p.credits)body.append(make('p',c.role+': '+c.name));}if(p.requestAccess !== false)body.append(filmAccess(p));for(const section of p.sections)body.append(make('h2',section.title),make('p',section.text));if(p.gallery.length){body.append(make('h2','Fotogramas'));const g=make('div','','film-gallery');for(const photo of p.gallery)g.append(artwork(photo,true));body.append(g);}const next=CONTENT.films[(CONTENT.films.indexOf(p)+1)%CONTENT.films.length];const a=make('a','Siguiente proyecto: '+next.title+' ↗','film-next');a.href='#audiovisual/'+next.id;body.append(a);return title;}
+function renderFilmDetail(p){const body=$('#film-detail-body');body.replaceChildren();const back=make('a','← Volver a Audiovisual','film-back');back.href='#audiovisual';const title=make('h1',p.title);title.tabIndex=-1;body.append(back,make('div',p.year+' · '+p.genre,'eyebrow'),title,artwork(p,true),make('h2','Sinopsis'),make('p',p.description));const facts=make('dl','','film-facts');for(const [label,value] of [['Año',p.year],['Periodo',p.period],['Ciclo',p.cycle],['Producción del ciclo',p.institution],['Curaduría del ciclo',p.curator],['Género',p.genre],['Formato',p.format],['Duración',p.duration],['Colaboración',p.collaboration.join(' · ')],['Mi rol',p.roles.join(' · ')]]){if(value){const d=make('div');d.append(make('dt',label,'eyebrow'),make('dd',String(value)));facts.append(d);}}body.append(facts);if(p.credits.length){body.append(make('h2','Créditos'));for(const c of p.credits)body.append(make('p',c.role+': '+c.name));}if(p.requestAccess !== false)body.append(filmAccess(p));for(const section of p.sections)body.append(make('h2',section.title),make('p',section.text));if(p.gallery.length){body.append(make('h2','Fotogramas'));const g=make('div','','film-gallery');for(const photo of p.gallery)g.append(artwork(photo,true));body.append(g);}const next=CONTENT.films[(CONTENT.films.indexOf(p)+1)%CONTENT.films.length];const a=make('a','Siguiente proyecto: '+next.title+' ↗','film-next');a.href='#audiovisual/'+next.id;body.append(a);return title;}
 
 // DISEÑO — filtros y casos de estudio
 const designState = { context: '', category: '' };
@@ -160,11 +160,10 @@ for (const [type, label] of Object.entries(timelineTypes)) {
       selectedTimelineTypes.delete(type);
     }
 
-    for (const event of timeline.querySelectorAll(".event")) {
-      event.hidden = selectedTimelineTypes.size > 0
-        && !selectedTimelineTypes.has(event.dataset.type);
+    for (const event of timeline.querySelectorAll('.event')) {
+      event.hidden = selectedTimelineTypes.size > 0 && !event.dataset.types.split(' ').some(t => selectedTimelineTypes.has(t));
     }
-
+    updateTimelineEnd();
     timeline.scrollTop = 0;
   });
   tag.append(make("span", label), checkbox);
@@ -173,51 +172,31 @@ for (const [type, label] of Object.entries(timelineTypes)) {
 
 timeline.closest(".timeline-section").querySelector(".timeline-sidebar").append(legend);
 
-// Generar experiencias
-for (const item of CONTENT.timeline) {
-
-  const type = Object.hasOwn(timelineTypes, item.type)
-    ? item.type
-    : "other";
-
-  const event = make("article", "", "event");
-  event.dataset.type = type;
-
-  // Columna izquierda: año
-  const date = make(
-    "div",
-    item.date,
-    "event-date"
-  );
-
-  // Columna central: línea y marcador
-  const marker = make("div", "", "event-marker");
-  marker.setAttribute("aria-hidden", "true");
-
-  // Columna derecha: contenido
-  const content = make("div", "", "event-content");
-
-  const category = make(
-    "span",
-    timelineTypes[type] || "Sin categoría",
-    "timeline-tag"
-  );
-
-  category.dataset.type = type;
-
-  const title = make("h3", item.title);
-
-  const description = make(
-    "p",
-    item.description,
-    "event-description"
-  );
-
-  content.append(category, title, description);
-  event.append(date, marker, content);
-
-  timeline.append(event);
+// Orden descendente por inicio; los años sin mes quedan al final de su año.
+function updateTimelineEnd(){
+  const all=[...timeline.querySelectorAll('.event')];
+  all.forEach(e=>e.classList.remove('event-last-visible'));
+  all.filter(e=>!e.hidden).at(-1)?.classList.add('event-last-visible');
 }
+for (const item of CONTENT.timeline.filter(e=>e.visible!==false).sort((a,b)=>(b.startDate||'').localeCompare(a.startDate||''))) {
+  const types=(item.types||[item.type]).filter(t=>Object.hasOwn(timelineTypes,t));
+  const event=make('article','','event');
+  event.dataset.type=types[0]||'other'; event.dataset.types=types.join(' ');
+  const date=make('div',item.date,'event-date');
+  const marker=make('div','','event-marker'); marker.setAttribute('aria-hidden','true');
+  const content=make('div','','event-content');
+  const tags=make('div','','event-tags');
+  for(const type of types){const tag=make('span',timelineTypes[type],'timeline-tag');tag.dataset.type=type;tags.append(tag);}
+  content.append(tags,make('h3',item.title));
+  if(item.organization)content.append(make('p',item.organization,'event-organization'));
+  if(item.location)content.append(make('p',item.location,'event-location'));
+  content.append(make('p',item.description,'event-description'));
+  if(item.modules?.length){const block=make('div','','event-modules');block.append(make('div','Módulos de formación','eyebrow'));for(const m of item.modules){const row=make('div');row.append(make('strong',m.title),make('p',m.teacher));block.append(row);}content.append(block);}
+  if(item.certified)content.append(make('p','Formación certificada','event-certificate'));
+  if(item.relatedProjects?.length){const links=make('div','','event-projects');for(const p of item.relatedProjects){const a=make('a',p.label+' ↗');a.href=p.url;links.append(a);}content.append(links);}
+  event.append(date,marker,content);timeline.append(event);
+}
+updateTimelineEnd();
 
 if(CONTENT.profile.portrait) document.querySelectorAll('.portrait').forEach(el=>{const img=make('img');img.src=CONTENT.profile.portrait;img.alt='Retrato de Andrea Blasco';img.loading='lazy';el.replaceChildren(img);});
 let missing=false;

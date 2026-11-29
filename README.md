@@ -59,7 +59,7 @@ El demoreel admite `embed` (URL de reproductor público) o `file` (MP4 local, pr
 
 ### Perfil y CV
 
-En `profile`, configura `portrait`, `email` (sin mailto:), `linkedin`, `instagram`, `cvDesign` y `cvFilm`. Guarda los PDF en `assets/documents/` y usa rutas relativas. Los botones sin datos se deshabilitan. `timeline` contiene `date`, `type`, `title`, `description`; tipos: academic, work, creative, training. Sin filtros seleccionados se muestran todos los eventos.
+En `profile`, configura `portrait`, `email` (sin mailto:), `linkedin`, `instagram`, `cvDesign` y `cvFilm`. Guarda los PDF en `assets/documents/` y usa rutas relativas. Los botones sin datos se deshabilitan. `timeline` admite múltiples categorías y orden automático por fecha de inicio. Consulta la estructura siguiente.
 
 ## Sistema de diseño
 
@@ -102,3 +102,9 @@ Tipografía: cuerpo 16px/1.65, títulos Red Hat Mono con tamaño fluido, filtros
 - Comprueba demoreel, CTA de correo y disponibilidad de Instagram.
 - Revisa permisos y autorización de imágenes y proyectos; no subas secretos, datos de clientes ni enlaces privados.
 - Comprueba el despliegue en GitHub Pages y la consola del navegador.
+
+## Timeline: agregar experiencias
+
+Campos: `date` (texto visible), `startDate` y `endDate` (AAAA-MM o AAAA si se desconoce el mes), `types` (array con academic, work, creative, training), `title`, `organization`, `location`, `description`, `visible` (false oculta el registro). Opcionales: `certified` (booleano), `modules` (array de objetos title y teacher), `relatedProjects` (array de objetos label y url, con rutas internas como #diseno/tempus). Las fechas se alinean a la derecha. El orden es descendente por inicio; los registros sin mes se colocan al final de su año y los empates conservan el orden del archivo. Los filtros combinan categorías con lógica O; sin selección se muestran todas las experiencias visibles. El marcador usa la primera categoría. No se publican certificados automáticamente.
+
+La ficha audiovisual admite opcionalmente `period`, `cycle`, `institution` y `curator`. Mantén `requestAccess` para solicitar visualización privada.

@@ -699,3 +699,15 @@ dialog{border-radius:var(--radius-panel)}
 #diseno .design-filter,.film-filter{font:400 14px/1.5 "Outfit",sans-serif;padding:10px 2px;border-radius:var(--radius-flat);transition:color .18s,border-color .18s}
 #drawings .instagram-media{border-radius:var(--radius-media)}
 #ilustracion .illustration-profile{display:inline-flex}
+
+/* Timeline — categorías múltiples y metadatos */
+.timeline .event-date{text-align:right;overflow-wrap:anywhere;justify-self:stretch;}
+.event-tags,.event-projects{display:flex;flex-wrap:wrap;gap:6px 12px;}
+.event-content .event-organization,.event-content .event-location,.event-content .event-certificate,.event-modules p{margin:0;}
+.event-organization{font-weight:500;font-size:15px;}
+.event-location,.event-certificate,.event-modules p{font-size:13px;color:var(--muted);}
+.event-content .event-certificate{color:#47633c;}
+.event-modules{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;width:100%;font-size:14px;}
+.event-projects a{color:var(--accent-hover);text-decoration:underline;font-size:14px;}
+.timeline-section .event.event-last-visible .event-content{padding-bottom:0;margin-bottom:0;}
+.timeline-section .event.event-last-visible .event-content::after,.timeline .event.event-last-visible .event-marker::before{display:none;}
