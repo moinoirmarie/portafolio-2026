@@ -576,9 +576,9 @@ const CONTENT = {
         "training",
         "creative"
       ],
-      "title": "Salvajes Germina (Salvajes Plus)",
+      "title": "Salvajes Germina",
       "organization": "Escuela Salvajes",
-      "location": "Modalidad virtual",
+      "location": "Lima, Perú · Remoto",
       "description": "Programa intensivo de desarrollo cinematográfico, como parte de una selección de seis proyectos, orientado a fortalecer su viabilidad y proyección internacional.",
       "visible": true,
       "modules": [
@@ -606,7 +606,7 @@ const CONTENT = {
       ],
       "title": "Laboratorio: Cartografía de una Idea",
       "organization": "Proyecto El Rescate / La Oficina Comunicaciones EIRL",
-      "location": "Modalidad virtual",
+      "location": "Lima, Perú · Remoto",
       "description": "Laboratorio dirigido por Sofía Velázquez, en el marco de los Estímulos Económicos del Ministerio de Cultura. Metodologías y herramientas para la organización, estructuración y fortalecimiento creativo de proyectos audiovisuales.",
       "visible": true,
       "certified": true
@@ -621,22 +621,22 @@ const CONTENT = {
       ],
       "title": "Creación cinematográfica",
       "organization": "Escuela Salvajes · Vol. 3",
-      "location": "Lima, Perú",
+      "location": "Lima, Perú · Híbrido",
       "description": "Culminación de todos los módulos de formación y aprendizaje colaborativo en nuevas formas de creación cinematográfica. Programa gestionado por Diana Daf Collazos y Diana Castro.",
       "visible": true,
       "certified": true
     },
     {
-      "date": "2025",
-      "startDate": "2025",
+      "date": "Jun. 2025",
+      "startDate": "2025-06",
       "endDate": "",
       "types": [
         "creative"
       ],
       "title": "Lluvia suspendida",
       "organization": "Proyecto audiovisual independiente",
-      "location": "",
-      "description": "Desarrollo de una docuficción sobre memoria, migración, desarraigo y deseo de pertenecer.",
+      "location": "Lima, Perú",
+      "description": "Desarrollo de una docuficción sobre memoria, migración, desarraigo y deseo de pertenecer como proyecto realizado dentro de la Escuela Salvajes.",
       "visible": true,
       "relatedProjects": [
         {
@@ -654,7 +654,7 @@ const CONTENT = {
       ],
       "title": "UX/UI Designer",
       "organization": "Dígito Perú",
-      "location": "Lima, Perú",
+      "location": "Lima, Perú · Híbrido",
       "description": "Diseño end-to-end de productos digitales, plataformas SaaS y sistemas empresariales. Propuestas para clientes, mejora de procesos internos, design systems basados en frameworks de desarrollo y colaboración con desarrolladores.",
       "visible": true,
       "relatedProjects": [
@@ -688,7 +688,7 @@ const CONTENT = {
       ],
       "title": "Retrato",
       "organization": "Proyecto audiovisual independiente",
-      "location": "",
+      "location": "Lima, Perú",
       "description": "Ensayo cinematográfico sobre identidad y memoria personal mediante material de archivo y formatos mixtos.",
       "visible": true,
       "relatedProjects": [
@@ -707,7 +707,7 @@ const CONTENT = {
       ],
       "title": "Chola Contravisual",
       "organization": "Proyecto independiente",
-      "location": "",
+      "location": "Lima, Perú",
       "description": "Rediseño e implementación web responsive en Wix, arquitectura de información, accesibilidad, comunicación digital y SEO.",
       "visible": true,
       "relatedProjects": [
@@ -749,35 +749,35 @@ const CONTENT = {
         "work",
         "creative"
       ],
-      "title": "Visual Stories",
-      "organization": "",
-      "location": "",
+      "title": "UX/UI Designer",
+      "organization": "Visual Stories",
+      "location": "Reino Unido · Remoto",
       "description": "Experiencia profesional en proyectos creativos.",
       "visible": true
     },
     {
-      "date": "Ene. 2023",
-      "startDate": "2023-01",
-      "endDate": "",
+      "date": "Oct. 2022 – Ene. 2023",
+      "startDate": "2022-10",
+      "endDate": "2023-01",
       "types": [
         "training"
       ],
       "title": "Data Fluency",
-      "organization": "",
-      "location": "",
+      "organization": "Laboratoria+",
+      "location": "Lima, Perú · Remoto",
       "description": "Formación en comprensión y uso de datos.",
       "visible": true
     },
     {
-      "date": "Oct. 2021",
-      "startDate": "2021-10",
-      "endDate": "",
+      "date": "Jun. 2021 – Oct. 2021",
+      "startDate": "2021-06",
+      "endDate": "2021-10",
       "types": [
         "training"
       ],
       "title": "UX Avanzado",
-      "organization": "",
-      "location": "",
+      "organization": "Colectivo23",
+      "location": "Lima, Perú · Remoto",
       "description": "Formación complementaria en diseño de experiencias de usuario.",
       "visible": true
     },
@@ -791,7 +791,7 @@ const CONTENT = {
       ],
       "title": "Asistente de Diseño UX",
       "organization": "Cementos Pacasmayo SAA · Centro de Innovación",
-      "location": "Lima, Perú",
+      "location": "Lima, Perú · Híbrido",
       "description": "Investigación, diseño, iteración y validación de productos y servicios. Creación e implementación del design system corporativo, reducción del 55% en tiempos del servicio de concreto durante pruebas piloto y segundo lugar en La Mezcladora Academy (UTEC Ventures). Cobertura audiovisual, edición y animación.",
       "visible": true,
       "relatedProjects": [
@@ -827,34 +827,34 @@ const CONTENT = {
       ],
       "title": "UX Designer · Bootcamp",
       "organization": "Laboratoria",
-      "location": "Lima, Perú",
+      "location": "Lima, Perú · Híbrido",
       "description": "Formación intensiva en diseño centrado en las personas, investigación, resolución de problemas y habilidades interpersonales.",
       "visible": true
     },
     {
-      "date": "2019",
-      "startDate": "2019",
-      "endDate": "",
+      "date": "Feb. – Oct. 2019",
+      "startDate": "2019-02",
+      "endDate": "2019-10",
       "types": [
         "work"
       ],
-      "title": "Aprendiendo.la",
-      "organization": "",
+      "title": "Coordinadora de Post-Producción y Contenido Digital",
+      "organization": "Aprendiendo.la",
       "location": "",
       "description": "Experiencia profesional en el entorno digital.",
       "visible": true
     },
     {
-      "date": "2018",
-      "startDate": "2018",
-      "endDate": "",
+      "date": "Oct. – Dec. 2018",
+      "startDate": "2018-10",
+      "endDate": "2018-12",
       "types": [
         "work",
         "creative"
       ],
-      "title": "Surf Perú",
-      "organization": "",
-      "location": "Perú",
+      "title": "Videografo/a y Editor/a de Video",
+      "organization": "Surf Perú",
+      "location": "Lima, Perú",
       "description": "Experiencia profesional audiovisual en Perú.",
       "visible": true
     },
