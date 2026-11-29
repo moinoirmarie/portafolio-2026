@@ -13,7 +13,7 @@ const CONTENT = {
       "title": "Audiovisual",
       "description": "Historias, imágenes y sonidos.",
       "route": "audiovisual",
-      "image": "assets/images/portadas/placeholder-1.svg",
+      "image": "assets/images/portadas/audiovisuales.webp",
       "alt": "",
       "placeholder": true
     },
@@ -21,7 +21,7 @@ const CONTENT = {
       "title": "Diseño",
       "description": "Experiencias que hacen la vida un poco más sencilla.",
       "route": "diseno",
-      "image": "assets/images/portadas/placeholder-2.svg",
+      "image": "assets/images/portadas/diseno.webp",
       "alt": "",
       "placeholder": true
     },
@@ -29,7 +29,7 @@ const CONTENT = {
       "title": "Ilustración",
       "description": "Un espacio para imaginar y experimentar.",
       "route": "ilustracion",
-      "image": "assets/images/portadas/placeholder-3.svg",
+      "image": "assets/images/portadas/ilustracion.webp",
       "alt": "",
       "placeholder": true
     }
