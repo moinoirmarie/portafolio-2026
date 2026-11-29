@@ -680,8 +680,8 @@ const CONTENT = {
       "certified": true
     },
     {
-      "date": "2024",
-      "startDate": "2024",
+      "date": "Feb.2024",
+      "startDate": "2024-02",
       "endDate": "",
       "types": [
         "creative"
@@ -718,8 +718,8 @@ const CONTENT = {
       ]
     },
     {
-      "date": "Dic. 2023 – Actualidad",
-      "startDate": "2023-12",
+      "date": "Mar. 2024 – Actualidad",
+      "startDate": "2024-03",
       "endDate": "",
       "types": [
         "work",
@@ -742,9 +742,9 @@ const CONTENT = {
       ]
     },
     {
-      "date": "2023 – 2024",
-      "startDate": "2023",
-      "endDate": "2024",
+      "date": "Dic. 2023 – Mar. 2024",
+      "startDate": "2023-12",
+      "endDate": "2024-03",
       "types": [
         "work",
         "creative"
@@ -769,7 +769,7 @@ const CONTENT = {
       "visible": true
     },
     {
-      "date": "Jun. 2021 – Oct. 2021",
+      "date": "Jun. – Oct. 2021",
       "startDate": "2021-06",
       "endDate": "2021-10",
       "types": [
