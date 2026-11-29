@@ -34,6 +34,7 @@ const CONTENT = {
       "placeholder": true
     }
   ],
+  "filmContactEmail": "andreamblascor@gmail.com",
   "demoreel": {"title": "Demoreel audiovisual", "embed": "", "file": "", "poster": "", "url": ""},
   "films": [
   {
@@ -67,23 +68,7 @@ const CONTENT = {
         "alt": "Imagen de El desierto que nos atraviesa"
       }
     ],
-    "videos": [
-      {
-        "label": "Carta audiovisual 1",
-        "url": "https://drive.google.com/file/d/14IF3B1p4fKd1PbG8ugvx83TwOzbESSEF/view",
-        "embed": ""
-      },
-      {
-        "label": "Carta audiovisual 2",
-        "url": "https://drive.google.com/file/d/1Am7ePZRivsohfEEG9wUdwyUiSnZWv3Rb/view",
-        "embed": ""
-      },
-      {
-        "label": "Carta audiovisual 3",
-        "url": "https://drive.google.com/file/d/1oYDeXm9grB8nd_fqA7_5cg1s056fSk_7/view",
-        "embed": ""
-      }
-    ]
+    "requestAccess": true
   },
   {
     "id": "lluvia-suspendida",
@@ -105,13 +90,7 @@ const CONTENT = {
         "alt": "Imagen de Lluvia suspendida"
       }
     ],
-    "videos": [
-      {
-        "label": "Ver película",
-        "url": "https://drive.google.com/file/d/1wLP6C8VcU5EDMhy5N8cACWvqxmnUB6Vd/view",
-        "embed": ""
-      }
-    ]
+    "requestAccess": true
   },
   {
     "id": "retrato",
@@ -128,13 +107,7 @@ const CONTENT = {
     "credits": [],
     "sections": [],
     "gallery": [],
-    "videos": [
-      {
-        "label": "Ver película",
-        "url": "https://drive.google.com/file/d/1SEncQ7lw38jFUlLIYH8Sd0Y7evFMdsb2/view",
-        "embed": ""
-      }
-    ]
+    "requestAccess": true
   }
 ],
   "designContexts": {

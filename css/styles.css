@@ -674,3 +674,12 @@ dialog::backdrop{background:#252822b0}
 #film-detail .cta{margin:8px 12px 24px 0}
 .film-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:700px){#films,.film-gallery{grid-template-columns:1fr}.film-facts{grid-template-columns:repeat(2,minmax(0,1fr))}#film-detail-body{padding-top:24px}}
+
+/* Audiovisual — acceso privado */
+#film-detail .film-access{background:#ebe7de;border:1px solid var(--line);border-radius:8px;padding:clamp(20px,4vw,32px);margin:32px 0}
+#film-detail .film-access h2{margin:0 0 12px}
+#film-detail .film-access p{color:var(--muted);max-width:65ch}
+#film-detail .film-access-cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--green);color:var(--ink);border:1px solid #65765d;border-radius:4px;text-decoration:none}
+#film-detail .film-access-cta:hover{background:#c4d0bb}
+#film-detail .film-access-cta:focus-visible{outline:2px solid #65765d;outline-offset:4px}
+#film-detail .film-access-email{font-size:13px;margin:12px 0 0;overflow-wrap:anywhere}
