@@ -84,31 +84,312 @@ const CONTENT = {
       "url": ""
     }
   ],
+  "designContexts": {
+    "innovation": "In-house · Centro de Innovación",
+    "consulting": "In-house · Consultoría tech",
+    "freelance": "Diseño freelance",
+    "development": "Desarrollo freelance · Low-code / IA"
+  },
+  "designCategories": {
+    "product-design": "Product Design",
+    "ux-ui": "UX/UI",
+    "ux-research": "UX Research",
+    "service-design": "Service Design",
+    "multiplatform": "Diseño multiplataforma",
+    "web-design": "Diseño web",
+    "low-code": "Low-code",
+    "seo": "SEO",
+    "ai": "IA"
+  },
   "designs": [
     {
-      "title": "Tempus",
-      "meta": "UX/UI · Optimización de procesos",
-      "description": "Diseño de soluciones digitales para procesos internos.",
-      "image": "assets/images/portadas/placeholder-2.svg",
+      "id": "rsistanc",
+      "title": "RSISTANC Studio",
+      "subtitle": "Un ecosistema digital multiplataforma",
+      "organization": "Digito Perú",
+      "client": "RSISTANC Studio",
+      "professionalContext": [
+        "consulting"
+      ],
+      "categories": [
+        "product-design",
+        "ux-ui",
+        "multiplatform"
+      ],
+      "roles": [
+        "End-to-end Product Designer"
+      ],
+      "meta": "End-to-end Product Designer",
+      "description": "Diseño end-to-end de dos aplicaciones móviles y tres plataformas web que conectan la experiencia de entrenamiento con la gestión del negocio.",
+      "image": "assets/images/portadas/placeholder-1.svg",
       "alt": "",
       "placeholder": true,
       "sections": [
         {
           "title": "Contexto y desafío",
-          "text": "Completar con información autorizada."
+          "text": "RSISTANC llegó a Digito con la necesidad de desarrollar un ecosistema digital para su estudio de entrenamiento. El reto fue mantener una experiencia coherente entre dispositivos, perfiles de usuario y reglas de negocio."
         },
         {
-          "title": "Proceso y solución",
-          "text": "Completar con información autorizada."
+          "title": "Mi contribución",
+          "text": "Participé en el diseño end-to-end del producto, desde la comprensión de requerimientos y definición de funcionalidades hasta el diseño de interfaces, acompañamiento al desarrollo e iteraciones."
         },
         {
-          "title": "Resultados y aprendizajes",
-          "text": "Completar con información autorizada."
+          "title": "Ecosistema digital",
+          "text": "El alcance incluye aplicaciones iOS y Android, una web informativa, una web de usuarios que replica las funciones de las apps y una web de administración."
+        },
+        {
+          "title": "Aprendizajes",
+          "text": "El proyecto permitió profundizar en la consistencia multiplataforma, las reglas de negocio y la colaboración entre diseño y desarrollo."
         }
       ],
       "gallery": [],
-      "url": ""
+      "url": "https://rsistancstudio.com/",
+      "projectPeriod": "Inicio: 2025",
+      "featured": true,
+      "metrics": [
+        {
+          "value": "5",
+          "label": "Plataformas digitales"
+        },
+        {
+          "value": "2",
+          "label": "Apps móviles"
+        },
+        {
+          "value": "3",
+          "label": "Plataformas web"
+        }
+      ],
+      "platforms": [
+        "App iOS",
+        "App Android",
+        "Web informativa",
+        "Web de usuarios",
+        "Web administrativa"
+      ]
     },
+    {
+      "id": "tempus",
+      "title": "Tempus",
+      "subtitle": "Rediseñando el servicio de concreto",
+      "organization": "Cementos Pacasmayo",
+      "client": null,
+      "professionalContext": [
+        "innovation"
+      ],
+      "categories": [
+        "service-design",
+        "ux-research"
+      ],
+      "roles": [
+        "UX Researcher",
+        "Service Designer",
+        "Visual Designer",
+        "Branding"
+      ],
+      "meta": "UX Researcher · Service Designer · Visual Designer · Branding",
+      "description": "Rediseño del servicio de producción y distribución de concreto para mejorar la comunicación, la coordinación y los tiempos operativos.",
+      "image": "assets/images/portadas/placeholder-2.svg",
+      "alt": "",
+      "placeholder": true,
+      "sections": [
+        {
+          "title": "El desafío",
+          "text": "Las barreras de comunicación y las ineficiencias operativas dificultaban el cumplimiento de los tiempos de servicio."
+        },
+        {
+          "title": "Investigación",
+          "text": "Realizamos trabajo de campo en Piura y Trujillo, acompañamiento a operadores, entrevistas con trabajadores y líderes y encuestas a 51 operadores."
+        },
+        {
+          "title": "Estrategia y solución",
+          "text": "Sintetizamos hallazgos mediante personas, journey maps y service blueprints. IntegraDINO propuso reorganizar roles, espacios y flujos de trabajo para favorecer la colaboración."
+        },
+        {
+          "title": "Validación e impacto",
+          "text": "Validamos la propuesta mediante un piloto, roleplay y una representación a escala de la planta. Durante las pruebas se registró una reducción del 55% en los tiempos del servicio; no equivale a un resultado sostenido en producción."
+        }
+      ],
+      "gallery": [],
+      "url": "",
+      "department": "Centro de Innovación",
+      "professionalPeriod": "2021–2023",
+      "teamSize": 3,
+      "metrics": [
+        {
+          "value": "−55%",
+          "label": "Tiempo en pruebas piloto"
+        },
+        {
+          "value": "51",
+          "label": "Operadores encuestados"
+        },
+        {
+          "value": "2",
+          "label": "Plantas investigadas"
+        }
+      ]
+    },
+    {
+      "id": "el-galpon",
+      "title": "El Galpón Sala de Cine",
+      "subtitle": "Un espacio digital para el cine independiente",
+      "organization": null,
+      "client": "El Galpón Sala de Cine",
+      "professionalContext": [
+        "freelance",
+        "development"
+      ],
+      "categories": [
+        "ux-ui",
+        "web-design",
+        "low-code"
+      ],
+      "roles": [
+        "UX/UI Designer",
+        "Wix Developer"
+      ],
+      "meta": "UX/UI Designer · Wix Developer",
+      "description": "Diseño y desarrollo en Wix de una plataforma web para un espacio cultural dedicado al cine independiente y la formación audiovisual.",
+      "image": "assets/images/portadas/placeholder-3.svg",
+      "alt": "",
+      "placeholder": true,
+      "sections": [
+        {
+          "title": "Contexto y desafío",
+          "text": "El Galpón reúne iniciativas de exhibición y formación cinematográfica. La propuesta digital busca comunicar su identidad y acercar sus actividades a la comunidad."
+        },
+        {
+          "title": "Mi contribución",
+          "text": "Participé como diseñadora y desarrolladora freelance, integrando diseño de interfaces, organización de contenidos e implementación en Wix."
+        },
+        {
+          "title": "Solución",
+          "text": "Una experiencia web que reúne la identidad del espacio, sus actividades culturales y la Escuela Salvajes."
+        },
+        {
+          "title": "Aprendizajes",
+          "text": "El proyecto conecta mi experiencia en diseño digital con mi trayectoria audiovisual."
+        }
+      ],
+      "gallery": [],
+      "url": "https://www.elgalponsaladecine.com/",
+      "technologies": [
+        "Wix"
+      ]
+    },
+    {
+      "id": "chola-contravisual",
+      "title": "Chola Contravisual",
+      "subtitle": "Una nueva experiencia digital",
+      "organization": null,
+      "client": "Chola Contravisual",
+      "professionalContext": [
+        "freelance",
+        "development"
+      ],
+      "categories": [
+        "ux-ui",
+        "web-design",
+        "low-code",
+        "seo"
+      ],
+      "roles": [
+        "UX Designer",
+        "UI Designer",
+        "Visual Designer",
+        "Wix Developer"
+      ],
+      "meta": "UX Designer · UI Designer · Visual Designer · Wix Developer",
+      "description": "Rediseño e implementación de una web responsive con mejoras de navegación, jerarquía visual y posicionamiento SEO.",
+      "image": "assets/images/portadas/placeholder-4.svg",
+      "alt": "",
+      "placeholder": true,
+      "sections": [
+        {
+          "title": "El desafío",
+          "text": "La experiencia original presentaba oportunidades de mejora en navegación, accesibilidad y adaptación a móviles."
+        },
+        {
+          "title": "Investigación",
+          "text": "Realicé una auditoría UX, evaluación heurística, benchmarking y pruebas iniciales de usabilidad."
+        },
+        {
+          "title": "Estrategia y solución",
+          "text": "Rediseñé la arquitectura de información, sitemap, wireframes e interfaces, validando propuestas con las clientas. Implementé la web responsive en Wix."
+        },
+        {
+          "title": "Resultados",
+          "text": "Incorporé herramientas de medición de tráfico y estrategias SEO para facilitar el seguimiento del sitio."
+        }
+      ],
+      "gallery": [],
+      "url": "",
+      "projectPeriod": "2024",
+      "technologies": [
+        "Figma",
+        "Wix"
+      ]
+    },
+    {
+      "id": "pirqa",
+      "title": "Pirqa",
+      "subtitle": "Construir con conocimiento y confianza",
+      "organization": "Cementos Pacasmayo",
+      "client": null,
+      "professionalContext": [
+        "innovation"
+      ],
+      "categories": [
+        "product-design",
+        "ux-research"
+      ],
+      "roles": [
+        "UX Researcher",
+        "UX Designer",
+        "Visual Designer"
+      ],
+      "meta": "UX Researcher · UX Designer · Visual Designer",
+      "description": "Conceptualización de una plataforma de acompañamiento para familias autoconstructoras, basada en buenas prácticas de diseño constructivo.",
+      "image": "assets/images/portadas/placeholder-5.svg",
+      "alt": "",
+      "placeholder": true,
+      "sections": [
+        {
+          "title": "El desafío",
+          "text": "Facilitar el acceso a conocimientos y orientación constructiva para familias que construyen su primera vivienda."
+        },
+        {
+          "title": "Investigación",
+          "text": "Realizamos investigación de escritorio y trabajo de campo en Trujillo, con entrevistas a seis familias y tres maestros de obra."
+        },
+        {
+          "title": "Estrategia y solución",
+          "text": "Sintetizamos hallazgos mediante diagramas de afinidad, personas y journey maps. Conceptualizamos una plataforma de acompañamiento constructivo."
+        },
+        {
+          "title": "Validación",
+          "text": "Exploramos conceptos y un prototipo inicial para orientar las iteraciones de la propuesta de valor."
+        }
+      ],
+      "gallery": [],
+      "url": "",
+      "department": "Centro de Innovación",
+      "professionalPeriod": "2021–2023",
+      "teamSize": 3,
+      "metrics": [
+        {
+          "value": "6",
+          "label": "Familias entrevistadas"
+        },
+        {
+          "value": "3",
+          "label": "Maestros de obra"
+        }
+      ]
+    }
+  ],
+  "designDrafts": [
     {
       "title": "PacasPro",
       "meta": "Product Design",
@@ -134,106 +415,10 @@ const CONTENT = {
       "url": ""
     },
     {
-      "title": "AYU",
-      "meta": "UX/UI",
-      "description": "Proyecto de experiencia de usuario.",
-      "image": "assets/images/portadas/placeholder-4.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Contexto y desafío",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Proceso y solución",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Resultados y aprendizajes",
-          "text": "Completar con información autorizada."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    },
-    {
-      "title": "Pirqa",
-      "meta": "Diseño digital",
-      "description": "Proyecto de soluciones digitales.",
-      "image": "assets/images/portadas/placeholder-5.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Contexto y desafío",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Proceso y solución",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Resultados y aprendizajes",
-          "text": "Completar con información autorizada."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    },
-    {
       "title": "Strategio",
       "meta": "SaaS · UX/UI",
       "description": "Espacio para un caso de estudio autorizado.",
       "image": "assets/images/portadas/placeholder-6.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Contexto y desafío",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Proceso y solución",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Resultados y aprendizajes",
-          "text": "Completar con información autorizada."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    },
-    {
-      "title": "RSISTANC",
-      "meta": "UX/UI · Sistemas",
-      "description": "Espacio para un caso de estudio anonimizado y autorizado.",
-      "image": "assets/images/portadas/placeholder-1.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Contexto y desafío",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Proceso y solución",
-          "text": "Completar con información autorizada."
-        },
-        {
-          "title": "Resultados y aprendizajes",
-          "text": "Completar con información autorizada."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    },
-    {
-      "title": "Chola Contravisual",
-      "meta": "Diseño web · SEO",
-      "description": "Diseño y comunicación digital.",
-      "image": "assets/images/portadas/placeholder-2.svg",
       "alt": "",
       "placeholder": true,
       "sections": [

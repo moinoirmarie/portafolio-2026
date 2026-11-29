@@ -583,3 +583,75 @@ dialog::backdrop{background:#252822b0}
     margin-bottom: 16px;
   }
 }
+
+/* DISEÑO — estilos aislados */
+#diseno .design-filters{display:grid;gap:20px;margin:24px 0}
+#diseno .design-filter-options{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+#diseno .design-filter{background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;min-height:44px;color:var(--muted);font-size:14px}
+#diseno .design-filter:hover,#diseno .design-filter[aria-pressed="true"]{color:var(--ink);border-bottom-color:#65765d}
+#designs{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+#designs .design-featured{grid-column:1/-1}
+#designs .art{aspect-ratio:16/10;border-radius:4px;margin-bottom:16px}
+#designs .design-featured .art{aspect-ratio:16/7}
+#designs .eyebrow{letter-spacing:.07em}
+#designs .design-subtitle{color:var(--ink);font-size:17px;margin:0}
+.design-tags{display:flex;flex-wrap:wrap;gap:6px}
+.design-tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:20px}
+#design-detail-body{padding-top:48px}
+#design-detail .design-back{display:inline-block;margin-bottom:28px;color:var(--muted);text-decoration:underline}
+#design-detail h1{margin:16px 0}
+#design-detail .design-lead{font-size:20px;color:var(--muted)}
+#design-detail .detail-image{margin:24px 0;border-radius:4px}
+#design-detail .design-facts,#design-detail .design-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 0;border-block:1px solid var(--line);margin:24px 0}
+#design-detail dd{margin:6px 0 0;overflow-wrap:anywhere}
+#design-detail .design-metrics strong{font:clamp(24px,4vw,44px) "Red Hat Mono",monospace;color:#65765d}
+#design-detail .design-metrics p{margin:4px 0;color:var(--muted)}
+#design-detail .design-case-section{padding:32px 0;border-bottom:1px solid var(--line)}
+#design-detail .design-case-section h2{font-size:clamp(24px,3vw,36px)}
+#design-detail .design-case-section p{white-space:pre-line}
+#design-detail .design-next{display:block;margin-top:36px;padding:24px 0;border-top:1px solid var(--line);text-decoration:underline}
+@media(max-width:700px){#designs{grid-template-columns:1fr}#design-detail .design-facts,#design-detail .design-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#design-detail-body{padding-top:30px}}
+
+/* TIMELINE — marco exterior y scroll interior */
+.timeline-section .timeline-frame {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  background: var(--timeline-bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 12px 16px 0;
+}
+.timeline-section .timeline {
+  grid-column: auto;
+  grid-row: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  max-height: calc(1024px - 111px - 34px);
+  padding: 16px 12px 16px 32px;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+.timeline-section .timeline::-webkit-scrollbar-track {
+  margin-block: 0;
+}
+@media (max-width: 900px) {
+  .timeline-section .timeline { padding-left: 24px; }
+}
+@media (max-width: 700px) {
+  .timeline-section .timeline-frame {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .timeline-section .timeline {
+    padding: 24px 16px;
+    max-height: none;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+}

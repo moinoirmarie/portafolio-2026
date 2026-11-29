@@ -18,9 +18,67 @@ function show(item){
   dialog.showModal();
 }
 for(const item of CONTENT.home){const a=make('a','','tile');a.href='#'+item.route;a.append(artwork(item),make('h3',item.title+' ↗'),make('p',item.description));$('#homecards').append(a);}
-for(const [id,items] of [['films',CONTENT.films],['designs',CONTENT.designs],['drawings',CONTENT.drawings]]){
+for(const [id,items] of [['films',CONTENT.films],['drawings',CONTENT.drawings]]){
   for(const item of items){const b=make('button','','tile');b.type='button';b.append(artwork(item));if(id!=='drawings')b.append(make('h3',item.title+' ↗'),make('div',item.meta,'eyebrow'),make('p',item.description));else b.setAttribute('aria-label','Ampliar '+item.title);b.addEventListener('click',()=>show(item));$('#'+id).append(b);}
 }
+
+// DISEÑO — filtros y casos de estudio
+const designState = { context: '', category: '' };
+const designFilters = $('#design-filters');
+for (const [key, label, options] of [
+  ['context', 'Contexto profesional', CONTENT.designContexts],
+  ['category', 'Especialidad', CONTENT.designCategories]
+]) {
+  const group = make('div', '', 'design-filter-group');
+  group.setAttribute('role', 'group'); group.setAttribute('aria-label', label);
+  group.append(make('div', label, 'eyebrow'));
+  const buttons = make('div', '', 'design-filter-options');
+  for (const [value, text] of [['', 'Todos'], ...Object.entries(options).filter(([id]) => CONTENT.designs.some(p => (key === 'context' ? p.professionalContext : p.categories).includes(id)))]) {
+    const button = make('button', text, 'design-filter'); button.type = 'button';
+    button.setAttribute('aria-pressed', String(!value));
+    button.addEventListener('click', () => {
+      designState[key] = value;
+      for (const b of buttons.children) b.setAttribute('aria-pressed', String(b === button));
+      renderDesigns();
+    }); buttons.append(button);
+  }
+  group.append(buttons); designFilters.append(group);
+}
+function designContext(p) {
+  return [p.organization, ...p.professionalContext.map(c => CONTENT.designContexts[c])].filter(Boolean).join(' / ');
+}
+function renderDesigns() {
+  const items = CONTENT.designs.filter(p => (!designState.context || p.professionalContext.includes(designState.context)) && (!designState.category || p.categories.includes(designState.category)));
+  const grid = $('#designs'); grid.replaceChildren();
+  $('#design-count').textContent = `${items.length} ${items.length === 1 ? 'proyecto' : 'proyectos'}`;
+  for (const p of items) {
+    const a = make('a', '', 'tile design-card' + (p.featured && items.length > 1 ? ' design-featured' : ''));
+    a.href = '#diseno/' + p.id;
+    a.append(artwork(p), make('div', designContext(p), 'eyebrow'), make('h3', p.title + ' ↗'), make('p', p.subtitle, 'design-subtitle'), make('p', p.description));
+    const tags = make('div', '', 'design-tags');
+    for (const c of p.categories) tags.append(make('span', CONTENT.designCategories[c], 'design-tag'));
+    a.append(tags); grid.append(a);
+  }
+  if (!items.length) grid.append(make('p', 'No hay proyectos con esta combinación de filtros.', 'notice'));
+}
+function renderDesignDetail(p) {
+  const body = $('#design-detail-body'); body.replaceChildren();
+  const back = make('a', '← Volver a proyectos', 'design-back'); back.href = '#diseno';
+  const title = make('h1', p.title); title.tabIndex = -1;
+  body.append(back, make('div', designContext(p), 'eyebrow'), title, make('p', p.subtitle, 'design-lead'), artwork(p, true), make('p', p.description, 'design-lead'));
+  const facts = make('dl', '', 'design-facts');
+  for (const [label, value] of [['Organización',p.organization],['Cliente',p.client],['Área',p.department],['Contexto profesional',p.professionalContext.map(c=>CONTENT.designContexts[c]).join(' · ')],['Mi rol',p.roles.join(' · ')],['Periodo del proyecto',p.projectPeriod],['Periodo profesional',p.professionalPeriod],['Equipo',p.teamSize ? String(p.teamSize) : ''],['Tecnologías',p.technologies?.join(' · ')],['Especialidades',p.categories.map(c=>CONTENT.designCategories[c]).join(' · ')]]) {
+    if (!value) continue; const cell = make('div'); cell.append(make('dt',label,'eyebrow'),make('dd',value)); facts.append(cell);
+  } body.append(facts);
+  if (p.metrics?.length) { const metrics=make('div','','design-metrics'); for(const m of p.metrics){const cell=make('div');cell.append(make('strong',m.value),make('p',m.label));metrics.append(cell);}body.append(metrics); }
+  if (p.platforms?.length) {const section=make('section','','design-case-section');section.append(make('h2','Plataformas'));const ul=make('ul');for(const name of p.platforms)ul.append(make('li',name));section.append(ul);body.append(section);}
+  for(const s of p.sections || []) {const section=make('section','','design-case-section');section.append(make('h2',s.title),make('p',s.text));for(const photo of s.images||[])section.append(artwork(photo,true));body.append(section);}
+  for(const photo of p.gallery||[])body.append(artwork(photo,true));
+  if(p.url){const link=make('a','Visitar sitio web ↗','cta');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';body.append(link);}
+  const next=CONTENT.designs[(CONTENT.designs.indexOf(p)+1)%CONTENT.designs.length];const link=make('a','Siguiente proyecto: '+next.title+' →','design-next');link.href='#diseno/'+next.id;body.append(link);
+  return title;
+}
+renderDesigns();
 
 // ========================================
 // TIMELINE — Trayectoria profesional
@@ -68,7 +126,7 @@ for (const [type, label] of Object.entries(timelineTypes)) {
   legend.append(tag);
 }
 
-timeline.parentElement.querySelector(".timeline-sidebar").append(legend);
+timeline.closest(".timeline-section").querySelector(".timeline-sidebar").append(legend);
 
 // Generar experiencias
 for (const item of CONTENT.timeline) {
@@ -121,5 +179,5 @@ let missing=false;
 document.querySelectorAll('[data-profile]').forEach(b=>{const key=b.dataset.profile;const value=CONTENT.profile[key];if(!value){b.disabled=true;missing=true;return;}const a=make('a',b.textContent.trim(),'cta');a.href=key==='email'?'mailto:'+value:value;if(key.startsWith('cv'))a.download='';else if(key!=='email'){a.target='_blank';a.rel='noopener noreferrer';}b.replaceWith(a);});
 if(!missing) $('#links-notice').hidden=true;
 if(CONTENT.drawings.every(x=>!x.placeholder)) $('#ilustracion .notice').hidden=true;
-function route(){let id=location.hash.slice(1)||'inicio';if(id==='main'){ $('#main').focus();return;}const anchor=id==='especialidades';if(anchor)id='inicio';if(!document.getElementById(id)?.classList.contains('page'))id='inicio';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(anchor)$('#especialidades').scrollIntoView();else window.scrollTo(0,0);}
+function route(){let id=location.hash.slice(1)||'inicio';if(id.startsWith('diseno/')){const p=CONTENT.designs.find(p=>p.id===id.slice(7));if(p){const title=renderDesignDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='design-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#diseno';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='diseno';}if(id==='main'){ $('#main').focus();return;}const anchor=id==='especialidades';if(anchor)id='inicio';if(!document.getElementById(id)?.classList.contains('page'))id='inicio';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(anchor)$('#especialidades').scrollIntoView();else window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);route();$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
