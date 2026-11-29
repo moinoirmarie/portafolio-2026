@@ -21,7 +21,8 @@ p{max-width:720px} .eyebrow{font:12px/1.5 "Red Hat Mono",monospace;letter-spacin
 .hero{padding:90px 0 65px;display:grid;grid-template-columns:1.5fr .6fr;align-items:center;gap:40px}
 .hero p{font-size:20px;max-width:590px}
 .hero em{color:var(--accent)}
-.stamp{aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;text-align:center;font:italic 30px "Red Hat Mono",monospace;transform:rotate(-9deg)}
+.stamp{--stamp-ink:var(--ink);--stamp-bg:var(--green);aspect-ratio:1;width:100%;max-width:360px;justify-self:center;border-radius:50%;display:grid;place-items:center;background:var(--stamp-bg);overflow:hidden}
+.stamp-art{display:block;width:100%;height:100%;background:var(--stamp-ink);-webkit-mask:url("../assets/images/avatar.svg") center/contain no-repeat;mask:url("../assets/images/avatar.svg") center/contain no-repeat}
 .section{padding:55px 0;border-top:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .tile{display:block;text-align:left;background:none;border:0;padding:0;width:100%}
@@ -52,7 +53,7 @@ dialog::backdrop{background:#252822b0}
 @media(max-width:700px){nav{align-items:flex-start;flex-direction:column;gap:8px}
 .links{gap:12px}
 .hero{grid-template-columns:1fr;padding:45px 0}
-.stamp{display:none}
+.stamp{display:grid;width:min(65%,240px);justify-self:center}
 .grid,.split{grid-template-columns:1fr;gap:25px}
 .gallery{columns:2}
 .intro{padding-top:40px}
