@@ -34,56 +34,109 @@ const CONTENT = {
       "placeholder": true
     }
   ],
+  "demoreel": {"title": "Demoreel audiovisual", "embed": "", "file": "", "poster": "", "url": ""},
   "films": [
-    {
-      "title": "Lluvia suspendida",
-      "meta": "Documental experimental · Proyecto personal",
-      "description": "Una exploración de la memoria, la migración y el desarraigo.",
-      "image": "assets/images/portadas/placeholder-1.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Ficha técnica y proceso",
-          "text": "Agregar año, duración, rol, sinopsis y créditos."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    },
-    {
-      "title": "Montaje y postproducción",
-      "meta": "Selección por completar",
-      "description": "Espacio para incorporar trabajos de montaje.",
-      "image": "assets/images/portadas/placeholder-2.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Ficha técnica y proceso",
-          "text": "Agregar año, duración, rol, sinopsis y créditos."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    },
-    {
-      "title": "Colaboraciones audiovisuales",
-      "meta": "Selección por completar",
-      "description": "Espacio para incorporar proyectos colectivos.",
-      "image": "assets/images/portadas/placeholder-3.svg",
-      "alt": "",
-      "placeholder": true,
-      "sections": [
-        {
-          "title": "Ficha técnica y proceso",
-          "text": "Agregar año, duración, rol, sinopsis y créditos."
-        }
-      ],
-      "gallery": [],
-      "url": ""
-    }
-  ],
+  {
+    "id": "el-desierto",
+    "title": "El desierto que nos atraviesa",
+    "year": 2026,
+    "genre": "Documental epistolar",
+    "format": "",
+    "description": "Dos mujeres migrantes, separadas por el desierto y el océano Pacífico, construyen un vínculo a distancia mediante cartas audiovisuales. Un diálogo epistolar que reflexiona sobre el duelo de partir, las utopías cotidianas y las formas de habitar una tierra ajena.",
+    "image": "assets/images/audiovisual/el-desierto/portada.webp",
+    "alt": "Imagen de El desierto que nos atraviesa",
+    "collaboration": [
+      "Andrea Blasco",
+      "Marel Coral"
+    ],
+    "duration": "",
+    "roles": [],
+    "credits": [],
+    "sections": [],
+    "gallery": [
+      {
+        "image": "assets/images/audiovisual/el-desierto/fotograma-8.webp",
+        "alt": "Imagen de El desierto que nos atraviesa"
+      },
+      {
+        "image": "assets/images/audiovisual/el-desierto/fotograma-9.webp",
+        "alt": "Imagen de El desierto que nos atraviesa"
+      },
+      {
+        "image": "assets/images/audiovisual/el-desierto/fotograma-10.webp",
+        "alt": "Imagen de El desierto que nos atraviesa"
+      }
+    ],
+    "videos": [
+      {
+        "label": "Carta audiovisual 1",
+        "url": "https://drive.google.com/file/d/14IF3B1p4fKd1PbG8ugvx83TwOzbESSEF/view",
+        "embed": ""
+      },
+      {
+        "label": "Carta audiovisual 2",
+        "url": "https://drive.google.com/file/d/1Am7ePZRivsohfEEG9wUdwyUiSnZWv3Rb/view",
+        "embed": ""
+      },
+      {
+        "label": "Carta audiovisual 3",
+        "url": "https://drive.google.com/file/d/1oYDeXm9grB8nd_fqA7_5cg1s056fSk_7/view",
+        "embed": ""
+      }
+    ]
+  },
+  {
+    "id": "lluvia-suspendida",
+    "title": "Lluvia suspendida",
+    "year": 2025,
+    "genre": "Docuficción",
+    "format": "Cortometraje",
+    "description": "Urimare, una joven migrante en Lima, transita una cotidianidad marcada por el desarraigo. Entre la rutina y la introspección, la película propone una exploración íntima y sensorial de la experiencia migrante, el duelo a distancia y el profundo deseo de pertenecer.",
+    "image": "assets/images/audiovisual/lluvia-suspendida/portada.webp",
+    "alt": "Imagen de Lluvia suspendida",
+    "collaboration": [],
+    "duration": "",
+    "roles": [],
+    "credits": [],
+    "sections": [],
+    "gallery": [
+      {
+        "image": "assets/images/audiovisual/lluvia-suspendida/fotograma-5.webp",
+        "alt": "Imagen de Lluvia suspendida"
+      }
+    ],
+    "videos": [
+      {
+        "label": "Ver película",
+        "url": "https://drive.google.com/file/d/1wLP6C8VcU5EDMhy5N8cACWvqxmnUB6Vd/view",
+        "embed": ""
+      }
+    ]
+  },
+  {
+    "id": "retrato",
+    "title": "Retrato",
+    "year": 2024,
+    "genre": "Cine ensayo",
+    "format": "",
+    "description": "Un retrato íntimo y sensorial que explora la vida personal a través de la memoria. Construido a partir de material de archivo y la experimentación con formatos mixtos, el proyecto propone un viaje introspectivo hacia la identidad y el recuerdo.",
+    "image": "assets/images/audiovisual/retrato/portada.webp",
+    "alt": "Imagen de Retrato",
+    "collaboration": [],
+    "duration": "",
+    "roles": [],
+    "credits": [],
+    "sections": [],
+    "gallery": [],
+    "videos": [
+      {
+        "label": "Ver película",
+        "url": "https://drive.google.com/file/d/1SEncQ7lw38jFUlLIYH8Sd0Y7evFMdsb2/view",
+        "embed": ""
+      }
+    ]
+  }
+],
   "designContexts": {
     "innovation": "In-house · Centro de Innovación",
     "consulting": "In-house · Consultoría tech",
