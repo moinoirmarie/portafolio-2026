@@ -60,7 +60,7 @@ function filmAccess(p){
   const email=CONTENT.filmContactEmail;
   const subject=encodeURIComponent('Solicitud de visualización - '+p.title);
   const message=encodeURIComponent('Hola, Andrea.\n\nMe gustaría solicitar acceso a '+p.title+'.\n\nMotivo de la solicitud: \n\nGracias.');
-  const link=make('a','Solicitar visualización ↗','film-access-cta');
+  const link=make('a','Solicitar visualización ↗','cta film-access-cta');
   link.href='mailto:'+email+'?subject='+subject+'&body='+message;
   panel.append(make('h2','Visualización privada'),make('p','La obra completa está disponible bajo solicitud. Si tienes interés en conocer el proyecto, puedes solicitar un enlace de visualización por correo electrónico.'),link,make('p',email,'film-access-email'));
   return panel;

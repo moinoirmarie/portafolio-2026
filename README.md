@@ -1,62 +1,104 @@
 # Andrea Blasco — Portafolio
 
-Sitio estático en HTML, CSS y JavaScript, sin dependencias de compilación. Las fuentes Red Hat Mono y Outfit se cargan desde Google Fonts (con fuentes de respaldo si no hay conexión).
+Sitio estático en HTML, CSS y JavaScript, sin compilación. Red Hat Mono para títulos y Outfit para textos, cargadas desde Google Fonts con fuentes de respaldo.
 
 ## Edición local
 
-1. Descomprime el ZIP y abre la carpeta en VS Code (Archivo > Abrir carpeta).
-2. Abre index.html en tu navegador o instala Live Server y selecciona Open with Live Server.
-3. Edita los archivos y guarda los cambios.
+Abre la carpeta del repositorio en VS Code y ejecuta Live Server desde `index.html`. Trabaja en `develop` y reserva `main` para producción.
 
 ## Dónde editar
 
-- `index.html`: textos de inicio, introducciones, biografía, contacto y navegación.
-- `css/styles.css`: colores (variables en :root), tipografías, espaciado y responsive.
-- `js/content.js`: proyectos, portadas, galería, cronología y enlaces personales.
-- `js/main.js`: navegación, ventanas de detalle y renderizado de tarjetas.
-- `assets/images/`: imágenes propias organizadas por disciplina.
-- `assets/documents/`: CV en PDF.
+- `index.html`: navegación, introducciones, biografía y contacto.
+- `css/styles.css`: tokens visuales, componentes y responsive.
+- `js/content.js`: perfil, proyectos, imágenes, demoreel, publicaciones y cronología.
+- `js/main.js`: renderizado, filtros y navegación por hash.
+- `assets/images/`: recursos por disciplina; `assets/documents/`: CV en PDF.
 
-### Reemplazar una imagen
+## Imágenes: especificaciones de exportación
 
-Copia, por ejemplo, `lluvia-suspendida.webp` a `assets/images/audiovisual/`. En el objeto correspondiente de `js/content.js`, cambia:
+| Recurso | Proporción | Tamaño recomendado (px) | Peso objetivo |
+|---|---|---|---|
+| Inicio | 4:3 | 1200 × 900 | 150–250 KB |
+| Diseño y audiovisual, tarjetas | 16:10 | 1600 × 1000 | 200–350 KB |
+| Diseño destacado | 16:7 | 2240 × 980 | 300–500 KB |
+| Fotogramas | Original | Hasta 1920 de ancho | 150–350 KB |
+| Interfaces y diagramas | Original | 1600–2400 de ancho | 200–500 KB |
+| Retrato | 4:5 | 1200 × 1500 | 150–300 KB |
+| Poster del demoreel | 16:9 | 1920 × 1080 | 200–350 KB |
+| Instagram | Original | Gestionado por Instagram | No aplica |
+
+Los tamaños y pesos son objetivos de exportación, no límites técnicos. No amplíes originales pequeños artificialmente. Usa WebP (preferente), JPEG para fotografía, PNG si necesitas transparencia o precisión sin pérdida, SVG para gráficos vectoriales propios. Exporta en sRGB y elimina metadatos privados. Para capturas con texto pequeño, prioriza legibilidad sobre peso.
+
+Las tarjetas usan `object-fit: cover` con recorte centrado; deja margen alrededor de rostros, texto y elementos importantes. El proyecto destacado pasa de 16:7 a 16:10 cuando queda solo tras filtrar. Las imágenes de detalle conservan su proporción (`contain`), con altura máxima de 65vh; no fuerces el recorte de fotogramas. Una misma portada se reutiliza en tarjeta y detalle. El retrato se reutiliza en Inicio y Sobre mí. Usa nombres en minúsculas, sin espacios ni tildes, y rutas relativas sin `/` inicial. GitHub Pages distingue mayúsculas y minúsculas.
+
+Ejemplo de sustitución en `content.js`:
 
 ```js
-"image": "assets/images/audiovisual/lluvia-suspendida.webp",
-"alt": "Descripción del fotograma",
-"placeholder": false,
+"image": "assets/images/design/rsistanc/portada.webp",
+"alt": "Interfaces móviles y web de RSISTANC Studio",
+"placeholder": false
 ```
 
-Para añadir un proyecto, duplica un objeto dentro de `films`, `designs` o `drawings` y edita sus campos. Respeta las comas entre objetos. `sections` permite agregar bloques de texto; `gallery` admite objetos con `image`, `alt` y `placeholder`; `url` permite enlazar un video o proyecto externo. El campo `ratio` controla la proporción de las ilustraciones. Elimina las tarjetas provisionales que no necesites.
+Describe el contenido visual relevante en `alt`; usa texto vacío solo para imágenes decorativas. `ratio` modifica la variable CSS de proporción en el renderizador, pero no sustituye las proporciones fijas de las tarjetas actuales.
+
+## Contenidos
+
+### Diseño
+
+Duplica un objeto de `designs` con un `id` único, título, subtítulo, descripción, portada, roles, `professionalContext` y `categories` (claves de `designContexts` y `designCategories`). `sections` admite `{title, text, images: [{image, alt}]}`; `gallery` admite objetos de imagen. `featured: true` ocupa la fila completa cuando hay más de un resultado. `url` enlaza al sitio público. `designDrafts` no se renderiza. No publiques información interna de clientes.
+
+### Audiovisual
+
+Duplica un objeto de `films`, conserva los arreglos `collaboration`, `roles`, `credits`, `sections` y `gallery`, aunque estén vacíos. Completa `id`, `title`, `year`, `genre`, `format`, `duration`, `description`, `image` y `alt`. Los filtros se generan desde `genre`. `requestAccess: false` oculta el CTA; en otro caso se muestra. `filmContactEmail` define el correo de solicitud. No guardes enlaces privados de películas en el código ni en el historial de Git; restringe los permisos de Drive.
+
+El demoreel admite `embed` (URL de reproductor público) o `file` (MP4 local, preferentemente H.264/AAC), `poster` y `url` (enlace público opcional). `embed` tiene prioridad sobre `file`. El poster se utiliza en video local o en el estado provisional, no controla el poster de un iframe externo. Recomiendo 1080p y alojamiento externo para evitar archivos pesados. No hay reproducción automática.
+
+### Ilustración
+
+`drawings` contiene objetos `{url, title, visible}`. Usa enlaces públicos individuales de Instagram `/p/` o `/reel/`; solo `visible: true` se muestra. El orden del arreglo determina el orden de la galería. `illustrationInstagram` define el perfil. Instagram controla el tamaño interno y la disponibilidad de sus embeds; no hay sincronización automática. La galería tiene dos columnas y pasa a una a 900 px.
 
 ### Perfil y CV
 
-En `profile` dentro de `js/content.js`, configura `portrait` con la ruta de tu foto, `email` con tu correo sin mailto:, `linkedin` e `instagram` con sus URL completas, y `cvDesign` y `cvFilm` con rutas como `assets/documents/cv-diseno.pdf`. Copia los PDF reales a esa carpeta. Los enlaces vacíos aparecen deshabilitados.
+En `profile`, configura `portrait`, `email` (sin mailto:), `linkedin`, `instagram`, `cvDesign` y `cvFilm`. Guarda los PDF en `assets/documents/` y usa rutas relativas. Los botones sin datos se deshabilitan. `timeline` contiene `date`, `type`, `title`, `description`; tipos: academic, work, creative, training. Sin filtros seleccionados se muestran todos los eventos.
 
-## Publicar en GitHub Pages
+## Sistema de diseño
 
-1. Crea un repositorio público en GitHub (por ejemplo `portafolio`).
-2. Sube el contenido de esta carpeta a la raíz del repositorio, incluido index.html. No subas el ZIP como único archivo.
-3. En Settings > Pages, selecciona Deploy from a branch, rama main, carpeta / (root), y guarda.
-4. Cuando finalice el despliegue, GitHub mostrará la URL. Normalmente será `https://TU-USUARIO.github.io/portafolio/`.
+Tokens en `:root` de `css/styles.css`:
 
-Alternativamente, desde la terminal de VS Code, en la carpeta del proyecto (repositorio remoto vacío):
+| Token | Valor | Uso |
+|---|---|---|
+| `--paper` | #f5f1e9 | Fondo |
+| `--ink` | #292a28 | Texto principal |
+| `--muted` | #64665d | Texto secundario |
+| `--line` | #d8d3c9 | Bordes y divisores |
+| `--green` | #d5ddce | CTA destacado |
+| `--accent` | #65765d | Acento |
+| `--accent-hover` | #53684e | Foco y acento oscuro |
+| `--surface` | #ebe7de | Superficie secundaria |
+| `--radius-media` | 4px | Imágenes y reproductores |
+| `--radius-panel` | 12px | Paneles y diálogo |
+| `--radius-pill` | 999px | CTA, etiquetas y scrollbar |
+| `--radius-flat` | 0px | Filtros editoriales y scroll interior |
+| `--control-height` | 44px | Altura mínima de CTA y filtros |
+| `--control-padding` | 10px 22px | Padding CTA |
+| `--focus-ring` | 2px solid accent-hover | Foco de teclado |
 
-```bash
-git init
-git add .
-git commit -m "Publicar portafolio inicial"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/portafolio.git
-git push -u origin main
-```
+Usa `.cta` tanto en enlaces como en botones. La variante `.cta.film-access-cta` conserva el relleno verde y comparte forma, tipografía y dimensiones. Los filtros de Diseño y Audiovisual usan subrayado y `aria-pressed`; el timeline conserva su selección múltiple con checkbox y colores por categoría. No conviertas los filtros en CTA. Los marcadores circulares conservan radio 50%. Los embeds externos pueden imponer sus propios estilos.
 
-Para cambios posteriores: `git add .`, `git commit -m "Actualizar portafolio"`, `git push`.
+Tipografía: cuerpo 16px/1.65, títulos Red Hat Mono con tamaño fluido, filtros 14px, etiquetas 12px. Layout máximo 1240px, padding lateral 5%; separación habitual de tarjetas 24px. Breakpoints existentes: 900px (tablet), 700px (columnas principales y scroll natural del timeline), 600px (eventos del timeline). Respeta foco visible, navegación por teclado y preferencias de movimiento reducido.
+
+## Publicación con GitHub Desktop
+
+1. Selecciona `develop`, revisa los cambios y prueba con Live Server.
+2. Crea un commit descriptivo y pulsa Push origin.
+3. Para publicar, crea un Pull Request hacia `main` o cambia a `main`, actualiza con Fetch/Pull origin y usa Branch > Merge into current branch para integrar `develop`. Pulsa Push origin.
+4. Verifica Settings > Pages: Deploy from a branch, `main`, `/ (root)`. Comprueba Actions y el sitio público.
+5. Conserva `develop` y sincronízala con `main` antes de continuar.
 
 ## Antes de publicar
 
-- Reemplaza imágenes y textos provisionales; verifica fechas, roles y créditos.
-- Publica solo trabajos y materiales autorizados. Evita información interna y datos de clientes.
-- Usa imágenes WebP o JPEG optimizadas, nombres en minúsculas sin espacios y rutas relativas (sin `/` inicial).
-- Comprueba navegación, enlaces, CV, móvil y textos alternativos.
-- No subas datos privados ni claves: el repositorio y el sitio serán públicos.
+- Revisa portadas, créditos, rutas, textos alternativos y peso de imágenes.
+- Prueba a 360, 768 y 1440 px, navegación, filtros, scrollbar, foco, CV y enlaces.
+- Comprueba demoreel, CTA de correo y disponibilidad de Instagram.
+- Revisa permisos y autorización de imágenes y proyectos; no subas secretos, datos de clientes ni enlaces privados.
+- Comprueba el despliegue en GitHub Pages y la consola del navegador.
