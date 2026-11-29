@@ -18,8 +18,28 @@ function show(item){
   dialog.showModal();
 }
 for(const item of CONTENT.home){const a=make('a','','tile');a.href='#'+item.route;a.append(artwork(item),make('h3',item.title+' ↗'),make('p',item.description));$('#homecards').append(a);}
-for(const [id,items] of [['drawings',CONTENT.drawings]]){
-  for(const item of items){const b=make('button','','tile');b.type='button';b.append(artwork(item));if(id!=='drawings')b.append(make('h3',item.title+' ↗'),make('div',item.meta,'eyebrow'),make('p',item.description));else b.setAttribute('aria-label','Ampliar '+item.title);b.addEventListener('click',()=>show(item));$('#'+id).append(b);}
+// ILUSTRACIÓN — publicaciones seleccionadas de Instagram
+function renderIllustrations(){
+ const grid=$('#drawings'); grid.replaceChildren();
+ const profile=$('.illustration-profile'); profile.href=CONTENT.illustrationInstagram;
+ for(const item of CONTENT.drawings){
+  if(item.visible!==true) continue;
+  let url; try{url=new URL(item.url);}catch{continue;}
+  if(url.protocol!=='https:'||!['www.instagram.com','instagram.com'].includes(url.hostname)||!/^\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(url.pathname))continue;
+  const permalink='https://www.instagram.com'+url.pathname.replace(/\/$/,'')+'/';
+  const card=make('article','','illustration-post');
+  const embed=make('blockquote','','instagram-media');
+  embed.setAttribute('data-instgrm-permalink',permalink);
+  embed.setAttribute('data-instgrm-version','14');
+  const link=make('a',item.title||'Ver publicación en Instagram');link.href=permalink;link.target='_blank';link.rel='noopener noreferrer';embed.append(link);card.append(embed);
+  if(item.title)card.append(make('h3',item.title));
+  grid.append(card);
+ }
+ $('#drawings-empty').hidden=grid.children.length>0;
+ if(grid.children.length){
+  if(window.instgrm?.Embeds)window.instgrm.Embeds.process();
+  else if(!$('#instagram-embed-script')){const script=make('script');script.id='instagram-embed-script';script.src='https://www.instagram.com/embed.js';script.async=true;document.head.append(script);}
+ }
 }
 
 // AUDIOVISUAL
@@ -203,6 +223,6 @@ if(CONTENT.profile.portrait) document.querySelectorAll('.portrait').forEach(el=>
 let missing=false;
 document.querySelectorAll('[data-profile]').forEach(b=>{const key=b.dataset.profile;const value=CONTENT.profile[key];if(!value){b.disabled=true;missing=true;return;}const a=make('a',b.textContent.trim(),'cta');a.href=key==='email'?'mailto:'+value:value;if(key.startsWith('cv'))a.download='';else if(key!=='email'){a.target='_blank';a.rel='noopener noreferrer';}b.replaceWith(a);});
 if(!missing) $('#links-notice').hidden=true;
-if(CONTENT.drawings.every(x=>!x.placeholder)) $('#ilustracion .notice').hidden=true;
-function route(){let id=location.hash.slice(1)||'inicio';if(id!=='audiovisual'){const reel=$('#film-reel');reel.querySelectorAll('video').forEach(v=>v.pause());reel.querySelectorAll('iframe').forEach(v=>v.remove());}else if(!$('#film-reel .film-player iframe')&&CONTENT.demoreel.embed){$('#film-reel .film-player').replaceWith(filmVideo(CONTENT.demoreel));}if(!id.startsWith('audiovisual/'))$('#film-detail-body').replaceChildren();if(id.startsWith('audiovisual/')){const p=CONTENT.films.find(p=>p.id===id.slice(12));if(p){const title=renderFilmDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='film-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#audiovisual';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='audiovisual';}if(id.startsWith('diseno/')){const p=CONTENT.designs.find(p=>p.id===id.slice(7));if(p){const title=renderDesignDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='design-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#diseno';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='diseno';}if(id==='main'){ $('#main').focus();return;}const anchor=id==='especialidades';if(anchor)id='inicio';if(!document.getElementById(id)?.classList.contains('page'))id='inicio';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(anchor)$('#especialidades').scrollIntoView();else window.scrollTo(0,0);}
+
+function route(){let id=location.hash.slice(1)||'inicio';if(id==='ilustracion')renderIllustrations();if(id!=='audiovisual'){const reel=$('#film-reel');reel.querySelectorAll('video').forEach(v=>v.pause());reel.querySelectorAll('iframe').forEach(v=>v.remove());}else if(!$('#film-reel .film-player iframe')&&CONTENT.demoreel.embed){$('#film-reel .film-player').replaceWith(filmVideo(CONTENT.demoreel));}if(!id.startsWith('audiovisual/'))$('#film-detail-body').replaceChildren();if(id.startsWith('audiovisual/')){const p=CONTENT.films.find(p=>p.id===id.slice(12));if(p){const title=renderFilmDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='film-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#audiovisual';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='audiovisual';}if(id.startsWith('diseno/')){const p=CONTENT.designs.find(p=>p.id===id.slice(7));if(p){const title=renderDesignDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='design-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#diseno';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='diseno';}if(id==='main'){ $('#main').focus();return;}const anchor=id==='especialidades';if(anchor)id='inicio';if(!document.getElementById(id)?.classList.contains('page'))id='inicio';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(anchor)$('#especialidades').scrollIntoView();else window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);route();$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});

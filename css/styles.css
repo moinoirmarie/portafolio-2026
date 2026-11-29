@@ -683,3 +683,12 @@ dialog::backdrop{background:#252822b0}
 #film-detail .film-access-cta:hover{background:#c4d0bb}
 #film-detail .film-access-cta:focus-visible{outline:2px solid #65765d;outline-offset:4px}
 #film-detail .film-access-email{font-size:13px;margin:12px 0 0;overflow-wrap:anywhere}
+
+/* ILUSTRACIÓN — galería curada */
+#drawings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;align-items:start;}
+#drawings .illustration-post{min-width:0;overflow:hidden;}
+#drawings .instagram-media,#drawings iframe{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;}
+#drawings .instagram-media{padding:16px;background:var(--paper);border:1px solid var(--line);}
+#drawings h3{font-size:16px;margin:12px 0;}
+#ilustracion .illustration-profile{display:inline-block;margin:32px 0;}
+@media(max-width:900px){#drawings{grid-template-columns:1fr;}}
