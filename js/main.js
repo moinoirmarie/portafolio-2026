@@ -52,9 +52,60 @@ function filmVideo(v){
 }
 function filmLink(v){const a=make('a',v.label||'Ver video ↗','cta');a.href=v.url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 $('#film-reel').append(filmVideo(CONTENT.demoreel));if(CONTENT.demoreel.url)$('#film-reel').append(filmLink(CONTENT.demoreel));
-let filmGenre='';
-function renderFilms(){const grid=$('#films');grid.replaceChildren();for(const p of CONTENT.films.filter(p=>!filmGenre||p.genre===filmGenre)){const a=make('a','','tile film-card');a.href='#audiovisual/'+p.id;a.append(artwork(p),make('div',p.year+' · '+p.genre,'eyebrow'),make('h3',p.title+' ↗'),make('p',p.description));grid.append(a);}}
-for(const genre of ['',...new Set(CONTENT.films.map(p=>p.genre))]){const b=make('button',genre||'Todos','film-filter');b.type='button';b.setAttribute('aria-pressed',String(!genre));b.addEventListener('click',()=>{filmGenre=genre;for(const x of $('#film-filters').children)x.setAttribute('aria-pressed',String(x===b));renderFilms();});$('#film-filters').append(b);}renderFilms();
+// Componente compartido de filtros múltiples
+function multiFilters(root, groups, onChange, count) {
+  root.replaceChildren();
+  const fields = make('div','','multi-fields');
+  const chips = make('div','','multi-chips');
+  const footer = make('div','','multi-footer');
+  const clear = make('button','Limpiar filtros','multi-clear'); clear.type='button';
+  footer.append(count,clear); root.append(fields,chips,footer);
+  const panels=[];
+  function close(except){for(const p of panels)if(p!==except){p.panel.hidden=true;p.trigger.setAttribute('aria-expanded','false');}}
+  function refresh(){
+    chips.replaceChildren();
+    for(const p of panels){
+      const {group,trigger,inputs,all}=p;
+      all.checked=!group.values.size;
+      for(const [id,input] of inputs)input.checked=group.values.has(id);
+      trigger.firstChild.textContent=group.values.size===0?'Todos':group.values.size===1?group.options.find(([id])=>group.values.has(id))[1]:`${group.values.size} seleccionados`;
+      for(const [id,label] of group.options)if(group.values.has(id)){
+        const chip=make('button',label+' ×','multi-chip');chip.type='button';chip.setAttribute('aria-label','Quitar '+label);
+        chip.onclick=()=>{group.values.delete(id);refresh();trigger.focus();};chips.append(chip);
+      }
+    }
+    chips.hidden=!chips.children.length;clear.hidden=chips.hidden;onChange();
+  }
+  for(const [i,group] of groups.entries()){
+    const field=make('div','','multi-field');const label=make('span',group.label,'multi-label');label.id=root.id+'-label-'+i;
+    const trigger=make('button','','multi-trigger');trigger.type='button';trigger.append(make('span','Todos'),make('span','⌄','multi-arrow'));trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-labelledby',label.id+' '+(trigger.id=root.id+'-trigger-'+i));
+    const panel=make('div','','multi-panel');panel.id=root.id+'-panel-'+i;panel.hidden=true;panel.setAttribute('role','group');panel.setAttribute('aria-labelledby',label.id);trigger.setAttribute('aria-controls',panel.id);
+    const inputs=new Map();
+    function option(text,change){const row=make('label','','multi-option');const input=make('input');input.type='checkbox';input.addEventListener('change',change);row.append(input,make('span',text));panel.append(row);return input;}
+    const all=option('Todos',()=>{group.values.clear();refresh();});
+    for(const [id,text] of group.options)inputs.set(id,option(text,e=>{if(e.target.checked)group.values.add(id);else group.values.delete(id);refresh();}));
+    const done=make('button','Cerrar','multi-done');done.type='button';panel.append(done);
+    const p={group,trigger,panel,inputs,all};panels.push(p);
+    trigger.onclick=()=>{const open=panel.hidden;close();panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));};
+    done.onclick=()=>{close();trigger.focus();};
+    field.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();close();trigger.focus();}});
+    field.append(label,trigger,panel);fields.append(field);
+  }
+  clear.onclick=()=>{for(const g of groups)g.values.clear();close();refresh();panels[0].trigger.focus();};
+  document.addEventListener('click',e=>{if(!root.contains(e.target))close();});
+  window.addEventListener('hashchange',()=>close());
+  refresh();
+}
+const filmGenres=new Set();
+const filmCount=make('p','','notice');filmCount.setAttribute('role','status');
+function renderFilms(){
+ const grid=$('#films');grid.replaceChildren();
+ const items=CONTENT.films.filter(p=>!filmGenres.size||filmGenres.has(p.genre));
+ filmCount.textContent=`${items.length} de ${CONTENT.films.length} proyectos`;
+ for(const p of items){const a=make('a','','tile film-card');a.href='#audiovisual/'+p.id;a.append(artwork(p),make('div',p.year+' · '+p.genre,'eyebrow'),make('h3',p.title+' ↗'),make('p',p.description));grid.append(a);}
+ if(!items.length)grid.append(make('p','No hay proyectos con estos filtros.','notice'));
+}
+multiFilters($('#film-filters'),[{label:'Género',values:filmGenres,options:[...new Set(CONTENT.films.map(p=>p.genre))].map(g=>[g,g])}],renderFilms,filmCount);
 function filmAccess(p){
   const panel=make('section','','film-access');
   const email=CONTENT.filmContactEmail;
@@ -68,34 +119,19 @@ function filmAccess(p){
 function renderFilmDetail(p){const body=$('#film-detail-body');body.replaceChildren();const back=make('a','← Volver a Audiovisual','film-back');back.href='#audiovisual';const title=make('h1',p.title);title.tabIndex=-1;body.append(back,make('div',p.year+' · '+p.genre,'eyebrow'),title,artwork(p,true),make('h2','Sinopsis'),make('p',p.description));const facts=make('dl','','film-facts');for(const [label,value] of [['Año',p.year],['Periodo',p.period],['Ciclo',p.cycle],['Producción del ciclo',p.institution],['Curaduría del ciclo',p.curator],['Género',p.genre],['Formato',p.format],['Duración',p.duration],['Colaboración',p.collaboration.join(' · ')],['Mi rol',p.roles.join(' · ')]]){if(value){const d=make('div');d.append(make('dt',label,'eyebrow'),make('dd',String(value)));facts.append(d);}}body.append(facts);if(p.credits.length){body.append(make('h2','Créditos'));for(const c of p.credits)body.append(make('p',c.role+': '+c.name));}if(p.requestAccess !== false)body.append(filmAccess(p));for(const section of p.sections)body.append(make('h2',section.title),make('p',section.text));if(p.gallery.length){body.append(make('h2','Fotogramas'));const g=make('div','','film-gallery');for(const photo of p.gallery)g.append(artwork(photo,true));body.append(g);}const next=CONTENT.films[(CONTENT.films.indexOf(p)+1)%CONTENT.films.length];const a=make('a','Siguiente proyecto: '+next.title+' ↗','film-next');a.href='#audiovisual/'+next.id;body.append(a);return title;}
 
 // DISEÑO — filtros y casos de estudio
-const designState = { context: '', category: '' };
-const designFilters = $('#design-filters');
-for (const [key, label, options] of [
-  ['context', 'Contexto profesional', CONTENT.designContexts],
-  ['category', 'Especialidad', CONTENT.designCategories]
-]) {
-  const group = make('div', '', 'design-filter-group');
-  group.setAttribute('role', 'group'); group.setAttribute('aria-label', label);
-  group.append(make('div', label, 'eyebrow'));
-  const buttons = make('div', '', 'design-filter-options');
-  for (const [value, text] of [['', 'Todos'], ...Object.entries(options).filter(([id]) => CONTENT.designs.some(p => (key === 'context' ? p.professionalContext : p.categories).includes(id)))]) {
-    const button = make('button', text, 'design-filter'); button.type = 'button';
-    button.setAttribute('aria-pressed', String(!value));
-    button.addEventListener('click', () => {
-      designState[key] = value;
-      for (const b of buttons.children) b.setAttribute('aria-pressed', String(b === button));
-      renderDesigns();
-    }); buttons.append(button);
-  }
-  group.append(buttons); designFilters.append(group);
-}
+const designState={context:new Set(),category:new Set()};
+const designFilters=$('#design-filters');
+const designGroups=[
+ ['context','Contexto profesional',CONTENT.designContexts,'professionalContext'],
+ ['category','Especialidad',CONTENT.designCategories,'categories']
+].map(([key,label,options,field])=>({label,values:designState[key],options:Object.entries(options).filter(([id])=>CONTENT.designs.some(p=>p[field].includes(id)))}));
 function designContext(p) {
   return [p.organization, ...p.professionalContext.map(c => CONTENT.designContexts[c])].filter(Boolean).join(' / ');
 }
 function renderDesigns() {
-  const items = CONTENT.designs.filter(p => (!designState.context || p.professionalContext.includes(designState.context)) && (!designState.category || p.categories.includes(designState.category)));
+  const items = CONTENT.designs.filter(p => (!designState.context.size || p.professionalContext.some(c=>designState.context.has(c))) && (!designState.category.size || p.categories.some(c=>designState.category.has(c))));
   const grid = $('#designs'); grid.replaceChildren();
-  $('#design-count').textContent = `${items.length} ${items.length === 1 ? 'proyecto' : 'proyectos'}`;
+  $('#design-count').textContent = `${items.length} de ${CONTENT.designs.length} proyectos`;
   for (const p of items) {
     const a = make('a', '', 'tile design-card' + (p.featured && items.length > 1 ? ' design-featured' : ''));
     a.href = '#diseno/' + p.id;
@@ -123,7 +159,7 @@ function renderDesignDetail(p) {
   const next=CONTENT.designs[(CONTENT.designs.indexOf(p)+1)%CONTENT.designs.length];const link=make('a','Siguiente proyecto: '+next.title+' →','design-next');link.href='#diseno/'+next.id;body.append(link);
   return title;
 }
-renderDesigns();
+multiFilters(designFilters,designGroups,renderDesigns,$('#design-count'));
 
 // ========================================
 // TIMELINE — Trayectoria profesional
