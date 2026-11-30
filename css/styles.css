@@ -727,8 +727,6 @@ dialog{border-radius:var(--radius-panel)}
 .multi-label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
 .multi-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius-media,4px);background:var(--paper);color:var(--ink);font:400 14px/1.5 Outfit,sans-serif;text-align:left;cursor:pointer}
 .multi-trigger[aria-expanded=true],.multi-trigger:hover{border-color:var(--accent)}
-.multi-arrow{font-size:20px;line-height:1}
-.multi-trigger[aria-expanded=true] .multi-arrow{transform:rotate(180deg)}
 .multi-panel{position:absolute;top:100%;left:0;right:0;z-index:10;margin-top:6px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-media,4px);box-shadow:0 8px 20px #292a281a;max-height:340px;overflow:auto}
 .multi-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px;font-size:14px;cursor:pointer}
 .multi-option:hover{background:var(--green)}
@@ -742,3 +740,17 @@ dialog{border-radius:var(--radius-panel)}
 .multi-footer .notice{margin:0}
 .multi-panel[hidden],.multi-chips[hidden],.multi-clear[hidden]{display:none!important}
 @media(max-width:600px){.multi-fields,#film-filters .multi-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Hugeicons — iconografía compartida */
+:root{--icon-xs:14px;--icon-sm:16px;--icon-md:20px;--icon-lg:24px;--icon-xl:32px;--icon-gap:8px}
+.ui-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;color:inherit;flex-shrink:0;vertical-align:middle;font-style:normal}
+.ui-icon.icon-xs{font-size:var(--icon-xs)}
+.ui-icon.icon-sm{font-size:var(--icon-sm)}
+.ui-icon.icon-md{font-size:var(--icon-md)}
+.ui-icon.icon-lg{font-size:var(--icon-lg)}
+.ui-icon.icon-xl{font-size:var(--icon-xl)}
+.cta,.multi-chip{gap:var(--icon-gap)}
+.multi-chip{display:inline-flex;align-items:center}
+.tile h3 .ui-icon,.film-next .ui-icon,.design-next .ui-icon,.event-projects .ui-icon{margin-inline-start:var(--icon-gap)}
+.film-back .ui-icon,.design-back .ui-icon{margin-inline-end:var(--icon-gap)}
+.close{min-width:44px;min-height:44px}
