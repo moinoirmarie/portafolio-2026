@@ -251,3 +251,111 @@ if(!missing) $('#links-notice').hidden=true;
 
 function route(){let id=location.hash.slice(1)||'inicio';if(id==='ilustracion')renderIllustrations();if(id!=='audiovisual'){const reel=$('#film-reel');reel.querySelectorAll('video').forEach(v=>v.pause());reel.querySelectorAll('iframe').forEach(v=>v.remove());}else if(!$('#film-reel .film-player iframe')&&CONTENT.demoreel.embed){$('#film-reel .film-player').replaceWith(filmVideo(CONTENT.demoreel));}if(!id.startsWith('audiovisual/'))$('#film-detail-body').replaceChildren();if(id.startsWith('audiovisual/')){const p=CONTENT.films.find(p=>p.id===id.slice(12));if(p){const title=renderFilmDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='film-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#audiovisual';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='audiovisual';}if(id.startsWith('diseno/')){const p=CONTENT.designs.find(p=>p.id===id.slice(7));if(p){const title=renderDesignDetail(p);document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='design-detail'));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#diseno';a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);title.focus({preventScroll:true});return;}id='diseno';}if(id==='main'){ $('#main').focus();return;}const anchor=id==='especialidades';if(anchor)id='inicio';if(!document.getElementById(id)?.classList.contains('page'))id='inicio';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.links a').forEach(a=>{const active=a.hash==='#'+id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(anchor)$('#especialidades').scrollIntoView();else window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);route();$('#close-detail').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+
+/* ========================================
+   MOBILE — CONTROL DEL MENÚ
+   ======================================== */
+
+const mobileMenuToggle = document.getElementById(
+  'mobile-menu-toggle'
+);
+
+const mobileNavLinks = document.getElementById(
+  'nav-links'
+);
+
+if (mobileMenuToggle && mobileNavLinks) {
+
+  const menuIcon = mobileMenuToggle.querySelector('i');
+  const menuLabel = mobileMenuToggle.querySelector('.menu-label');
+  const mobileBreakpoint = window.matchMedia('(max-width: 700px)');
+
+  function setMobileMenu(isOpen) {
+
+    mobileNavLinks.classList.toggle('is-open', isOpen);
+
+    mobileMenuToggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+
+    mobileMenuToggle.setAttribute(
+      'aria-label',
+      isOpen
+        ? 'Cerrar menú de navegación'
+        : 'Abrir menú de navegación'
+    );
+
+    menuLabel.textContent = isOpen ? 'Cerrar' : 'Menú';
+
+    menuIcon.classList.toggle(
+      'hgi-more-vertical',
+      !isOpen
+    );
+
+    menuIcon.classList.toggle(
+      'hgi-cancel-01',
+      isOpen
+    );
+  }
+
+  /* Abrir y cerrar */
+
+  mobileMenuToggle.addEventListener('click', () => {
+
+    const isOpen =
+      mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+
+    setMobileMenu(!isOpen);
+  });
+
+  /* Cerrar al seleccionar una sección */
+
+  mobileNavLinks.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', () => {
+      setMobileMenu(false);
+    });
+
+  });
+
+  /* Cerrar al pulsar fuera */
+
+  document.addEventListener('click', event => {
+
+    if (
+      !mobileMenuToggle.contains(event.target) &&
+      !mobileNavLinks.contains(event.target)
+    ) {
+      setMobileMenu(false);
+    }
+
+  });
+
+  /* Cerrar con Escape */
+
+  document.addEventListener('keydown', event => {
+
+    if (
+      event.key === 'Escape' &&
+      mobileMenuToggle.getAttribute('aria-expanded') === 'true'
+    ) {
+      setMobileMenu(false);
+      mobileMenuToggle.focus();
+    }
+
+  });
+
+  /* Cerrar al cambiar de página */
+
+  window.addEventListener('hashchange', () => {
+    setMobileMenu(false);
+  });
+
+  /* Restablecer al cambiar a desktop */
+
+  mobileBreakpoint.addEventListener('change', () => {
+    setMobileMenu(false);
+  });
+
+}
