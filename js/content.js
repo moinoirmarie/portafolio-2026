@@ -8,6 +8,9 @@ const CONTENT = {
     "cvDesign": "",
     "cvFilm": ""
   },
+  "profile": {
+  "portrait": "assets/images/personal/retrato-personal.webp",
+  },
   "home": [
     {
       "title": "Audiovisual",
@@ -15,7 +18,7 @@ const CONTENT = {
       "route": "audiovisual",
       "image": "assets/images/portadas/audiovisuales.webp",
       "alt": "",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "title": "Diseño",
@@ -23,7 +26,7 @@ const CONTENT = {
       "route": "diseno",
       "image": "assets/images/portadas/diseno.webp",
       "alt": "",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "title": "Ilustración",
@@ -31,7 +34,7 @@ const CONTENT = {
       "route": "ilustracion",
       "image": "assets/images/portadas/ilustracion.webp",
       "alt": "",
-      "placeholder": true
+      "placeholder": false
     }
   ],
   "filmContactEmail": "andreamblascor@gmail.com",

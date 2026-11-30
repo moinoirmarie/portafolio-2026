@@ -712,3 +712,9 @@ dialog{border-radius:var(--radius-panel)}
 .event-projects a{color:var(--accent-hover);text-decoration:underline;font-size:14px;}
 .timeline-section .event.event-last-visible .event-content{padding-bottom:0;margin-bottom:0;}
 .timeline-section .event.event-last-visible .event-content::after,.timeline .event.event-last-visible .event-marker::before{display:none;}
+
+/* Regla de hidden*/
+
+[hidden] {
+  display: none !important;
+}
